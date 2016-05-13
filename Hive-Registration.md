@@ -33,3 +33,9 @@ Then, in a Gobblin ingestion job:
 In a Gobblin compaction job: add [`HiveRegistrationCompactorListener`](https://github.com/linkedin/gobblin/blob/master/gobblin-compaction/src/main/java/gobblin/compaction/hive/registration/HiveRegistrationCompactorListener.java) to the list of compaction listeners by adding the class name to property `compaction.listeners`.
 
 ## Hive Registration Config Properties
+
+| Property Name  | Semantics  |
+|---|---|
+| `hive.registration.policy` | class name which implements `HiveRegistrationPolicy` |
+| `hive.row.format` | either `AVRO`, or the class name which implements `HiveSerDeManager`|
+| `hive.database.name` | the Hive database name |
