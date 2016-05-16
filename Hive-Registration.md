@@ -38,4 +38,18 @@ In a Gobblin compaction job: add [`HiveRegistrationCompactorListener`](https://g
 |---|---|
 | `hive.registration.policy` | class name which implements `HiveRegistrationPolicy` |
 | `hive.row.format` | either `AVRO`, or the class name which implements `HiveSerDeManager`|
-| `hive.database.name` | the Hive database name |
+| `hive.database.name` | Hive database name |
+| `hive.database.regex` | Hive database regex |
+| `hive.database.name.prefix` | Hive database name prefix |
+| `hive.database.name.suffix` | Hive database name suffix |
+| `additional.hive.database.names` | additional Hive database names |
+| `hive.table.name` | Hive table name |
+| `hive.table.regex` | Hive table regex |
+| `hive.table.name.prefix` | Hive table name prefix |
+| `hive.table.name.suffix` | Hive table name suffix |
+| `additional.hive.table.names` | additional Hive table names |
+| `hive.register.threads` | thread pool size used for Hive registration |
+| `hive.db.root.dir` | the root dir of Hive db |
+| `hive.table.partition.props` | table/partition properties |
+| `hive.storage.props` | storage descriptor properties |
+| `hive.serde.props` | SerDe properties |
