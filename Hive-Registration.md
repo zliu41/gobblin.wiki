@@ -33,13 +33,18 @@ One or more [`Activity`](https://github.com/linkedin/gobblin/blob/master/gobblin
 
 ## How to Use Hive Registration in Your Gobblin Job
 
-The first step is to implement a `HiveRegistrationPolicy` (or reuse an existing one), then specify its class name in config property `hive.registration.policy`.
+First, is to implement a `HiveRegistrationPolicy` (or reuse an existing one), then specify its class name in config property `hive.registration.policy`.
 
-Then, in a Gobblin ingestion job:
+Then, specify the appropriate table/partition properties in `hive.table.partition.props`, storage descriptor properties in 
+`hive.storage.props`, and SerDe properties in `hive.serde.props`. Some SerDe properties are usually dynamic (e.g., schema), which are added in the `HiveSerDeManager`.
+
+Example table/partition properties are "owner" and "retention", example storage descriptor properties are "location", "compressed", "numBuckets", example SerDe properties are "serializationLib", "avro.schema.url".
+
+If you are running a Gobblin ingestion job:
 * If data is published in the job (which is the default case), use a job-level data publisher that can perform Hive registration, such as [`BaseDataPublisherWithHiveRegistration`](https://github.com/linkedin/gobblin/blob/master/gobblin-core/src/main/java/gobblin/publisher/BaseDataPublisherWithHiveRegistration.java). If you need to do Hive registration with a different publisher than `BaseDataPublisher`, you will need to extend that publisher to do Hive registration, which will be similar as how `BaseDataPublisher` is extended into `BaseDataPublisherWithHiveRegistration`.
 * If data is published in the tasks, use [`HiveRegistrationPublisher`](https://github.com/linkedin/gobblin/blob/master/gobblin-core/src/main/java/gobblin/publisher/HiveRegistrationPublisher.java) as the job-level data publisher. This publisher does not publish any data; it only does Hive registration.
 
-In a Gobblin compaction job: add [`HiveRegistrationCompactorListener`](https://github.com/linkedin/gobblin/blob/master/gobblin-compaction/src/main/java/gobblin/compaction/hive/registration/HiveRegistrationCompactorListener.java) to the list of compaction listeners by adding the class name to property `compaction.listeners`.
+If you are running a Gobblin compaction job: add [`HiveRegistrationCompactorListener`](https://github.com/linkedin/gobblin/blob/master/gobblin-compaction/src/main/java/gobblin/compaction/hive/registration/HiveRegistrationCompactorListener.java) to the list of compaction listeners by adding the class name to property `compaction.listeners`.
 
 ## Hive Registration Config Properties
 
@@ -62,3 +67,4 @@ In a Gobblin compaction job: add [`HiveRegistrationCompactorListener`](https://g
 | `hive.table.partition.props` | table/partition properties |
 | `hive.storage.props` | storage descriptor properties |
 | `hive.serde.props` | SerDe properties |
+| `hive.registration.fs.uri` | file system URI for Hive registration |
